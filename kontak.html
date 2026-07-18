@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Toko Fruit Fresh</title>
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fa;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #2ecc71;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: #27ae60;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #f1c40f;
+        }
+
+        /* Kontainer Utama */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #2ecc71;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Layout Grid Dua Kolom */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        /* Kolom Kiri: Informasi */
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 8px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #27ae60;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .info-item p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Kolom Kanan: Formulir */
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-form h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #2ecc71;
+            outline: none;
+        }
+
+        .btn-submit {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FRUIT FRESH</h1>
+        <p>Menyediakan Buah Pilihan Terbaik Langsung dari Kebun</p>
+    </header>
+
+    <!-- Menu Navigasi -->
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html" style="color: #f1c40f; text-decoration: underline;">Kontak</a>
+    </nav>
+
+    <main class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        
+        <div class="contact-wrapper">
+            
+            <!-- Informasi Kontak & Lokasi -->
+            <div class="contact-info">
+                <h3>Informasi Toko</h3>
+                
+                <div class="info-item">
+                    <strong>📍 Alamat</strong>
+                    <p>Jalan Datuk Kandang Haji, Desa Baruh Panyambaran, Kec. Halong, Kabupaten Balangan, Kalimantan Selatan.</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>📞 Telepon / WhatsApp</strong>
+                    <p>+62 812-3456-7890</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>✉️ Email</strong>
+                    <p>info@fruitfresh.com</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>🕒 Jam Operasional</strong>
+                    <p>Senin - Minggu: 08.00 - 22.00 WITA</p>
+                </div>
+            </div>
+
+            <!-- Formulir Hubungi Kami -->
+            <div class="contact-form">
+                <h3>Kirim Pesan</h3>
+                <form action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pesan">Pesan / Saran</label>
+                        <textarea id="pesan" name="pesan" rows="5" placeholder="Tuliskan pesan atau saran Anda di sini..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Kirim Pesan</button>
+                    
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Toko Fruit Fresh. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>

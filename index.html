@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Buah Segar & Fresh</title>
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Mengaktifkan efek scroll halus */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f7f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: #2ecc71;
+            color: white;
+            padding: 30px 20px 20px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* PERBAIKAN CSS: Menu Navigasi Kotak Hijau Menjadi di Tengah */
+        .menu {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: #27ae60;
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 15px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .menu a:hover {
+            background-color: #1e8449;
+        }
+
+        /* Banner Utama */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=1200&auto=format&fit=crop') no-repeat center center/cover;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Kontainer Utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #2ecc71;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Bagian Profil & Informasi */
+        .content-profile {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            scroll-margin-top: 30px; 
+        }
+
+        .content-profile p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background-color: #ffeaa7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #d63031;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box h3 {
+            color: #0d47a1;
+            margin-bottom: 5px;
+        }
+
+        /* Grid Produk & Galeri */
+        .fruit-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        /* Kartu Produk */
+        .fruit-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .fruit-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .fruit-info {
+            padding: 20px;
+        }
+
+        .fruit-name {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .fruit-desc {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .price-tag {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.1rem;
+        }
+
+        .btn-buy {
+            background-color: #2ecc71;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: #27ae60;
+        }
+
+        /* Bagian Galeri */
+        .gallery-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            scroll-margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Bagian Formulir */
+        .formulir {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+        }
+
+        .formulir h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TOKO BUAH FRESH</h1>
+        <p>Berbagai macam buah lokal dan import langsung dari kebun</p>
+        
+        <nav class="menu">
+            <a href="index.html">Beranda</a>
+            <a href="#profil">Profil</a> 
+            <a href="#galeri">Galeri</a>
+            <a href="kontak.html">Kontak</a> 
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Garansi Segar & Penuh Vitamin Setiap Hari!</h2>
+    </section>
+
+    <main class="container">
+        
+        <section class="content-profile" id="profil">
+            <h2 class="section-title">Profil Toko Buah</h2>
+            <p>Toko Buah merupakan toko yang menjual buah-buahan yang segar dan buah pilihan berkualitas tinggi.</p>
+            <p>Toko ini juga menjual buah musiman khas seperti <span class="highlight">Buah Mata Kucing</span>, <span class="highlight">Buah Kapul</span>, dan <span class="highlight">Buah Gitaan</span>.</p>
+            
+            <div class="info-box">
+                <h3>Informasi Kontak & Lokasi</h3>
+                <p>Jalan Datuk Kandang Haji, Desa Baruh Panyambaran, Kec. Halong</p>
+            </div>
+        </section>
+
+        <h2 class="section-title">Katalog Buah Segar</h2>
+        <div class="fruit-grid">
+            
+            <div class="fruit-card">
+                <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=500&auto=format&fit=crop" alt="Apel Merah" class="fruit-image">
+                <div class="fruit-info">
+                    <h3 class="fruit-name">Apel Merah Premium</h3>
+                    <p class="fruit-desc">Apel manis, renyah, dan kaya antioksidan. Sangat pas untuk camilan sehat harian Anda.</p>
+                    <div class="price-tag">
+                        <span class="price">Rp 35.000 / kg</span>
+                        <button class="btn-buy">Beli</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fruit-card">
+                <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?q=80&w=500&auto=format&fit=crop" alt="Pisang Cavendish" class="fruit-image">
+                <div class="fruit-info">
+                    <h3 class="fruit-name">Pisang Cavendish</h3>
+                    <p class="fruit-desc">Kulit mulus, daging buah lembut dan manis alami. Sumber energi instan yang baik.</p>
+                    <div class="price-tag">
+                        <span class="price">Rp 22.000 / kg</span>
+                        <button class="btn-buy">Beli</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fruit-card">
+                <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?q=80&w=500&auto=format&fit=crop" alt="Nanas Madu" class="fruit-image">
+                <div class="fruit-info">
+                    <h3 class="fruit-name">Nanas Madu</h3>
+                    <p class="fruit-desc">Rasa manis segar dengan kandungan air melimpah. Kaya akan Vitamin C tingkat tinggi.</p>
+                    <div class="price-tag">
+                        <span class="price">Rp 18.000 / pcs</span>
+                        <button class="btn-buy">Beli</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fruit-card">
+                <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=500&auto=format&fit=crop" alt="Stroberi" class="fruit-image">
+                <div class="fruit-info">
+                    <h3 class="fruit-name">Stroberi Lokal Fresh</h3>
+                    <p class="fruit-desc">Dipetik langsung di pagi hari. Memiliki perpaduan rasa asam manis yang sangat menyegarkan.</p>
+                    <div class="price-tag">
+                        <span class="price">Rp 25.000 / pak</span>
+                        <button class="btn-buy">Beli</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="gallery-section" id="galeri">
+            <h2 class="section-title">Galeri Toko Kami</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=500&auto=format&fit=crop" alt="Suasana Toko">
+                    <div class="gallery-overlay">Suasana Toko</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?q=80&w=500&auto=format&fit=crop" alt="Stok Buah Segar">
+                    <div class="gallery-overlay">Stok Buah Pilihan</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?q=80&w=500&auto=format&fit=crop" alt="Proses Sortir">
+                    <div class="gallery-overlay">Penyortiran Higienis</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?q=80&w=500&auto=format&fit=crop" alt="Pengemasan">
+                    <div class="gallery-overlay">Pengemasan Rapi</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="formulir">
+            <h3>Form Pendaftaran Karyawan</h3>
+            <form>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="posisi">Posisi yang Dilamar</label>
+                    <select id="posisi">
+                        <option value="kasir">Kasir</option>
+                        <option value="sortir">Sortir Buah</option>
+                        <option value="pelayanan">Melayani Pembeli</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Daftar Sekarang</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Toko Fruit Fresh. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
